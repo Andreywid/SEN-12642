@@ -1,0 +1,170 @@
+[
+  {
+    "id": "palmas",
+    "label": "Palmas (flamenco)",
+    "short": "Palmas",
+    "file": "palmas.wav",
+    "seconds": 4.0,
+    "paFullScale": 3.366055,
+    "peakPa": 3.0,
+    "rmsDbSpl": 75.37,
+    "note": "palmas reais a 160 BPM, 3 Pa de pico na cápsula (palma a uns 50 cm)",
+    "excerpt": [
+      0.2,
+      4.2
+    ],
+    "credit": {
+      "title": "Palmas sevillanas (flamenco clapping), 160 BPM",
+      "author": "Santiago Sanchez Cifuentes",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palmas_sevillanas_(flamenco_clapping),_160_BPM.ogg"
+    }
+  },
+  {
+    "id": "estalo",
+    "label": "Estalo de dedos",
+    "short": "Estalo",
+    "file": "estalo.wav",
+    "seconds": 4.0,
+    "paFullScale": 2.244037,
+    "peakPa": 2.0,
+    "rmsDbSpl": 65.51,
+    "note": "estalos reais, 2 Pa de pico: o envelope sobe em 1 ms e o pulso é curto",
+    "excerpt": [
+      0.5,
+      4.5
+    ],
+    "credit": {
+      "title": "Finger clicks",
+      "author": "cori",
+      "license": "domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Finger_clicks.ogg"
+    }
+  },
+  {
+    "id": "batida",
+    "label": "Batida na porta",
+    "short": "Batida",
+    "file": "batida.wav",
+    "seconds": 3.7,
+    "paFullScale": 2.244037,
+    "peakPa": 2.0,
+    "rmsDbSpl": 66.22,
+    "note": "batidas reais numa porta, 2 Pa de pico",
+    "excerpt": [
+      0.0,
+      3.7
+    ],
+    "credit": {
+      "title": "Knock on door",
+      "author": "Asud12",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Knock_on_door.wav"
+    }
+  },
+  {
+    "id": "voz",
+    "label": "Voz: Dom Casmurro",
+    "short": "Voz",
+    "file": "voz.wav",
+    "seconds": 5.5,
+    "paFullScale": 2.244197,
+    "peakPa": 2.0001,
+    "rmsDbSpl": 80.0,
+    "note": "leitura de Dom Casmurro (Machado de Assis), 80 dB SPL RMS: voz forte a 20-30 cm",
+    "excerpt": [
+      30.6,
+      36.1
+    ],
+    "credit": {
+      "title": "Dom Casmurro, capítulo I (LibriVox)",
+      "author": "Machado de Assis; leitura de voluntários LibriVox",
+      "license": "domínio público",
+      "url": "https://archive.org/details/dom_casmurro_2102_librivox"
+    }
+  },
+  {
+    "id": "musica",
+    "label": "Beethoven: 5ª sinfonia",
+    "short": "Música",
+    "file": "musica.wav",
+    "seconds": 7.0,
+    "paFullScale": 2.734603,
+    "peakPa": 2.4372,
+    "rmsDbSpl": 85.0,
+    "note": "abertura da 5ª sinfonia de Beethoven (Musopen), 85 dB SPL RMS: caixa de som alta a 1 m",
+    "excerpt": [
+      0.6,
+      7.6
+    ],
+    "credit": {
+      "title": "Symphony no. 5 in C minor, op. 67, i. Allegro con brio (Musopen)",
+      "author": "Ludwig van Beethoven; gravação Musopen",
+      "license": "domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg"
+    }
+  },
+  {
+    "id": "sirene",
+    "label": "Sirene",
+    "short": "Sirene",
+    "file": "sirene.wav",
+    "seconds": 5.0,
+    "paFullScale": 1.422802,
+    "peakPa": 1.2681,
+    "rmsDbSpl": 85.0,
+    "note": "sirene de defesa civil ao longe, 85 dB SPL RMS",
+    "excerpt": [
+      3.5,
+      8.5
+    ],
+    "credit": {
+      "title": "Civil-defense-siren-waver",
+      "author": "Techtonic",
+      "license": "domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Civil-defense-siren-waver.ogg"
+    }
+  },
+  {
+    "id": "sabia",
+    "label": "Sabiá-laranjeira",
+    "short": "Sabiá",
+    "file": "sabia.wav",
+    "seconds": 6.0,
+    "paFullScale": 1.122018,
+    "peakPa": 1.0,
+    "rmsDbSpl": 76.85,
+    "note": "canto do sabiá-laranjeira, 1 Pa de pico: as notas mais fortes chegam perto do limiar",
+    "excerpt": [
+      10.0,
+      16.0
+    ],
+    "credit": {
+      "title": "Turdus rufiventris brasilian",
+      "author": "Icoeng",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Turdus_rufiventris_brasilian.ogg"
+    }
+  },
+  {
+    "id": "sala",
+    "label": "Ambiente de escola",
+    "short": "Sala",
+    "file": "sala.wav",
+    "seconds": 6.0,
+    "paFullScale": 0.08531,
+    "peakPa": 0.076,
+    "rmsDbSpl": 60.0,
+    "note": "ruído de fundo de uma escola, 60 dB SPL RMS: o envelope fica longe do limiar",
+    "excerpt": [
+      2.0,
+      8.0
+    ],
+    "credit": {
+      "title": "Koulu-ambience1",
+      "author": "Suihkuturbiini8k",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Koulu-ambience1.wav"
+    }
+  }
+]
