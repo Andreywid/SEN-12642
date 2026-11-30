@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEN-12642 · simulador da placa</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <strong>SEN-12642</strong>
+          <span>Sound Detector</span>
+        </div>
+        <nav id="scene-nav" class="scene-nav" aria-label="Cenas da apresentação"></nav>
+        <span class="spacer"></span>
+        <span id="live-pill" class="live-pill" hidden><i></i><span id="live-pill-text"></span></span>
+        <span id="status" class="status"></span>
+        <button type="button" id="start" class="btn btn-start">
+          <svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" /></svg>
+          <svg class="ico ico-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.8" y="3.8" width="8.4" height="8.4" rx="1.2" /></svg>
+          <span>Iniciar</span>
+        </button>
+        <button type="button" id="sound" class="icon-btn" aria-pressed="true" title="Alto-falante">
+          <svg class="ico ico-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.2v10.4L5 10H2z" /><path class="stroke" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4" /></svg>
+          <svg class="ico ico-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.2v10.4L5 10H2z" /><path class="stroke" d="M11 6l3.5 4M14.5 6L11 10" /></svg>
+        </button>
+        <button type="button" id="capture" class="icon-btn" title="Captura: 85 ms a partir da próxima subida do GATE" disabled>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path class="stroke" d="M1.5 11.5h3.2l1.8-7 2 9 1.6-5h4.4" /></svg>
+        </button>
+        <button type="button" id="toggle-controls" class="icon-btn" aria-pressed="true" title="Ajustes">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path class="stroke" d="M2 4.5h12M2 11.5h12" /><circle cx="5.5" cy="4.5" r="1.9" /><circle cx="10.5" cy="11.5" r="1.9" /></svg>
+        </button>
+        <input type="file" id="wav-file" accept="audio/*,.wav" hidden />
+      </header>
+
+      <main id="layout">
+        <section id="stage" class="mode-2d" aria-label="Placa">
+          <div id="stage-3d"></div>
+          <div id="stage-view"></div>
+          <div id="scene-card" class="scene-card" hidden></div>
+          <div class="stage-tools">
+            <span class="stage-fps" id="stage-fps" hidden></span>
+            <div class="seg seg-small" id="stage-mode" role="group" aria-label="Vista">
+              <button type="button" data-mode="3d" aria-pressed="false" disabled>3D</button>
+              <button type="button" data-mode="2d" aria-pressed="true">Diagrama</button>
+            </div>
+          </div>
+          <div class="legend" aria-label="Cores dos sinais">
+            <span><i style="background: var(--sound)"></i>som</span>
+            <span><i style="background: var(--audio)"></i>AUDIO</span>
+            <span><i style="background: var(--n6)"></i>N$6</span>
+            <span><i style="background: var(--env)"></i>ENVELOPE</span>
+            <span><i style="background: var(--gate)"></i>GATE</span>
+            <span><i style="background: var(--vcc)"></i>VCC</span>
+          </div>
+          <div id="part-card" class="part-card" hidden></div>
+        </section>
+
+        <section id="scopes" aria-label="Osciloscópios">
+          <article class="scope">
+            <header class="scope-head">
+              <span class="scope-name audio">AUDIO</span>
+              <span class="scope-sub">saída do pré · R19</span>
+              <span class="scope-value"><b id="ro-audio">…</b><small id="ro-spl" title="nível de um tom de 1 kHz com o mesmo pico em AUDIO"></small></span>
+              <button type="button" class="png" data-scope="audio" title="Exportar PNG">PNG</button>
+            </header>
+            <canvas id="scope-audio"></canvas>
+          </article>
+          <article class="scope">
+            <header class="scope-head">
+              <span class="scope-name env">ENVELOPE</span>
+              <span class="chips">
+                <span class="chip"><i class="swatch env"></i>placa</span>
+                <span class="chip"><i class="swatch ideal"></i>sem C4 nem DC</span>
+                <button type="button" class="chip toggle" id="chip-v6" aria-pressed="false" title="N$6, média móvel de 10 ms: o nível DC que C4 segura"><i class="swatch n6"></i>N$6</button>
+              </span>
+              <span class="scope-value"><b id="ro-env">…</b></span>
+              <button type="button" class="png" data-scope="env" title="Exportar PNG">PNG</button>
+            </header>
+            <canvas id="scope-env"></canvas>
+          </article>
+          <article class="scope" id="n6-card" hidden>
+            <header class="scope-head">
+              <span class="scope-name n6">N$6</span>
+              <span class="scope-sub">2 ms em regime</span>
+              <span class="scope-value"><b id="ro-n6">…</b></span>
+            </header>
+            <canvas id="scope-n6"></canvas>
+          </article>
+          <article class="scope" id="gate-card">
+            <header class="scope-head">
+              <span class="scope-name gate">GATE</span>
+              <span class="scope-sub">comparador · R15</span>
+              <span class="scope-value"><b id="ro-gate">…</b></span>
+              <button type="button" class="png" data-scope="gate" title="Exportar PNG">PNG</button>
+            </header>
+            <canvas id="scope-gate"></canvas>
+          </article>
+        </section>
+
+        <section id="controls" aria-label="Ajustes"></section>
+      </main>
+      <section id="validation" aria-label="Validação contra o ngspice" hidden></section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

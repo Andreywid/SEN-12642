@@ -1,0 +1,31 @@
+import { byId } from '../shared/dom.ts'
+
+// fixed elements of index.html
+export const elements = {
+  layout: byId('layout'),
+  stage: byId('stage'),
+  stage3d: byId('stage-3d'),
+  stageView: byId('stage-view'),
+  stageFps: byId('stage-fps'),
+  partCard: byId('part-card'),
+  sceneCard: byId('scene-card'),
+  sceneNav: byId('scene-nav'),
+  controls: byId('controls'),
+  validation: byId('validation'),
+  status: byId('status'),
+  livePill: byId('live-pill'),
+  livePillText: byId('live-pill-text'),
+  start: byId<HTMLButtonElement>('start'),
+  sound: byId<HTMLButtonElement>('sound'),
+  capture: byId<HTMLButtonElement>('capture'),
+  toggleControls: byId<HTMLButtonElement>('toggle-controls'),
+  wavInput: byId<HTMLInputElement>('wav-file'),
+  chipV6: byId<HTMLButtonElement>('chip-v6'),
+  gateCard: byId('gate-card'),
+  n6Card: byId('n6-card'),
+  readoutAudio: byId('ro-audio'),
+  readoutSpl: byId('ro-spl'),
+  readoutEnv: byId('ro-env'),
+  readoutGate: byId('ro-gate'),
+  readoutN6: byId('ro-n6'),
+}

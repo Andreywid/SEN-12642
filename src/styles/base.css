@@ -1,0 +1,130 @@
+/* white theme with the deck's red, readable on the projector */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f8f6f7;
+  --surface-2: #efecee;
+  --surface-3: #e2dee0;
+  --line: #ddd8da;
+  --line-2: #c3bdbf;
+  --text: #231f20;
+  --text-2: #4c4748;
+  --text-3: #6d6869;
+  --red: #db1e2f;
+  --red-dark: #c4111f;
+  --sound: #231f20;
+  --audio: #8e8889;
+  --env: var(--red);
+  --ideal: #8e8889;
+  --gate: #231f20;
+  --n6: #231f20;
+  --vcc: #6d45b8;
+  --ok: #147a43;
+  --bad: var(--red-dark);
+  --head: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --radius: 12px;
+  font: 13px/1.4 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.btn-quiet:hover {
+  border-color: var(--line-2);
+  color: var(--text);
+}
+
+/* segmented control */
+
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  max-width: 100%;
+}
+
+.seg button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg button:hover:not(:disabled, [aria-pressed='true']) {
+  color: var(--text);
+}
+
+.seg button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+}
+
+.seg-small button {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 12px;
+}

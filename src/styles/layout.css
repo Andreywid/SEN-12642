@@ -1,0 +1,55 @@
+/* stage, scopes and settings dock */
+
+#layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'stage scopes'
+    'controls controls';
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+}
+
+#layout.no-controls {
+  grid-template-areas:
+    'stage scopes'
+    'stage scopes';
+}
+
+#layout.no-controls #controls {
+  display: none;
+}
+
+/* F: full stage with the scopes floating over the board */
+#layout.fullstage {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'stage';
+}
+
+#layout.fullstage #controls {
+  display: none;
+}
+
+#layout.fullstage #scopes {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  height: 30%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  z-index: 5;
+}
+
+#layout.fullstage .scope {
+  background: rgb(255 255 255 / 0.66);
+  backdrop-filter: blur(6px);
+}
+
+#layout.fullstage .scope-head {
+  background: rgb(255 255 255 / 0.75);
+}

@@ -1,0 +1,249 @@
+/* scene card */
+
+.scene-card {
+  --accent: var(--text);
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  width: 400px;
+  max-height: calc(100% - 24px);
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 15px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.97);
+  border: 1px solid var(--red);
+  border-top-width: 5px;
+  box-shadow: 0 10px 30px rgb(35 31 32 / 0.16);
+  z-index: 4;
+  overflow-y: auto;
+}
+
+.sc-chip {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scene-card.done .sc-who::after {
+  content: ' · parado no fim';
+  color: var(--accent);
+}
+
+.sc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.sc-who {
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.sc-close {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sc-close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.sc-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
+  font-family: var(--head);
+}
+
+.sc-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 6px 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.sc-formula .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.sc-formula .katex-display > .katex {
+  text-align: left;
+}
+
+.sc-steps {
+  display: flex;
+  gap: 4px;
+}
+
+.sc-step {
+  position: relative;
+  min-width: 0;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.sc-step.gap {
+  background: var(--bg);
+}
+
+.sc-step-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+.sc-step-label {
+  position: relative;
+  display: block;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 24px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-step.current .sc-step-label,
+.sc-step.done .sc-step-label {
+  color: var(--text);
+}
+
+.sc-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sc-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px 8px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.sc-metric:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.sc-metric[data-state='ok'] {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+}
+
+.sc-metric[data-state='off'] {
+  border-color: color-mix(in srgb, var(--bad) 55%, var(--line));
+}
+
+.sc-metric-label {
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+.sc-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sc-metric-value {
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--red-dark);
+}
+
+.sc-metric-mark {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.sc-metric[data-state='ok'] .sc-metric-mark {
+  color: var(--ok);
+}
+
+.sc-metric[data-state='off'] .sc-metric-mark {
+  color: var(--bad);
+}
+
+.sc-metric-detail {
+  font-size: 11.5px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-metric-expected {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.35;
+}
+
+.sc-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.sc-action {
+  flex: 1;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.sc-action[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--red);
+  background: var(--red);
+}

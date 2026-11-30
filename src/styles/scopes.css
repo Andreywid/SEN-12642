@@ -1,0 +1,156 @@
+/* scopes */
+
+#scopes {
+  grid-area: scopes;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+
+.scope {
+  display: grid;
+  grid-template-rows: 34px minmax(0, 1fr);
+  min-height: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  border-top: 3px solid var(--red);
+}
+
+.scope-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.scope-name {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.scope-name.audio {
+  color: var(--text-3);
+}
+
+.scope-name.env {
+  color: var(--env);
+}
+
+.scope-name.n6 {
+  color: var(--n6);
+}
+
+.scope-name.gate {
+  color: var(--gate);
+}
+
+.scope-sub {
+  color: var(--text-3);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope-value {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scope-value b {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.scope-value small {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+#ro-gate.on {
+  color: var(--gate);
+}
+
+.png {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.png:hover {
+  border-color: var(--line-2);
+  color: var(--text);
+}
+
+.scope canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.chips {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.chip.toggle {
+  cursor: pointer;
+  color: var(--text-3);
+}
+
+.chip.toggle[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 0;
+  border-top: 2px solid;
+}
+
+.swatch.env {
+  border-color: var(--env);
+}
+
+.swatch.ideal {
+  border-color: var(--ideal);
+}
+
+.swatch.n6 {
+  border-color: var(--n6);
+}
