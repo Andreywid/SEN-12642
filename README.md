@@ -4,6 +4,8 @@ Simulador da placa SparkFun Sound Detector (SEN-12642) que roda no navegador, fe
 
 O modelo segue o esquemático da placa real e foi validado contra o ngspice: com a mesma entrada, as saídas AUDIO, ENVELOPE e GATE calculadas no navegador ficam dentro de 3 % do pico do envelope da simulação de circuito. A placa aparece em 3D, gerada a partir do arquivo Eagle da SparkFun, com as trilhas acendendo conforme o sinal passa e o LED D3 ligado pelo GATE simulado.
 
+Versão online: <https://andreywid.github.io/SEN-12642/>
+
 ## Como rodar
 
 Precisa de Node 22.12 ou mais novo.
