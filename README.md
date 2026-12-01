@@ -90,7 +90,7 @@ Fica em `src/model`, com os valores do esquemático em `params.ts`. Cada amostra
 | gain1m_1k_80db | 4,47 mV | 0,60 % | 1,500 mV | 0,042 % |
 | real_palmas | 3,74 mV | 0,90 % | 0,546 mV | 0,107 % |
 | real_voz | 3,16 mV | 1,12 % | 0,844 mV | 0,032 % |
-| real_musica | 1,99 mV | 0,84 % | 0,447 mV | 0,017 % |
+| real_musica | 2,34 mV | 0,87 % | 0,532 mV | 0,129 % |
 
 Os cenários `real_*` passam as gravações de `public/sounds` pelo ngspice com a mesma calibração do app, então a demonstração com som real também está validada. A palma sintética é onde o modelo mais erra: perto do limite de banda, o amp-op real leva cerca de 1 µs para sair do trilho a cada troca, e o modelo troca na hora.
 

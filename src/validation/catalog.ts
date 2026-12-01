@@ -26,7 +26,7 @@ const TITLES: Record<string, string> = {
   clap: 'Palma sintética',
   real_palmas: 'Palmas reais (flamenco)',
   real_voz: 'Voz: Dom Casmurro',
-  real_musica: 'Beethoven: 5ª sinfonia',
+  real_musica: 'Jingle Bells (Força Aérea dos EUA)',
 }
 
 export const titleOf = (name: string): string => TITLES[name] ?? name

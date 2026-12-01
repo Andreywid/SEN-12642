@@ -85,23 +85,23 @@
   },
   {
     "id": "musica",
-    "label": "Beethoven: 5ª sinfonia",
-    "short": "Música",
+    "label": "Jingle Bells, banda da Força Aérea dos EUA",
+    "short": "Natal",
     "file": "musica.wav",
     "seconds": 7.0,
-    "paFullScale": 2.734603,
-    "peakPa": 2.4372,
+    "paFullScale": 1.871213,
+    "peakPa": 1.6677,
     "rmsDbSpl": 85.0,
-    "note": "abertura da 5ª sinfonia de Beethoven (Musopen), 85 dB SPL RMS: caixa de som alta a 1 m",
+    "note": "refrão de Jingle Bells (James Pierpont, 1857), 85 dB SPL RMS: caixa de som alta a 1 m",
     "excerpt": [
-      0.6,
-      7.6
+      29.0,
+      36.0
     ],
     "credit": {
-      "title": "Symphony no. 5 in C minor, op. 67, i. Allegro con brio (Musopen)",
-      "author": "Ludwig van Beethoven; gravação Musopen",
+      "title": "Jingle Bells (2020), Starlifter and Roots in Blue",
+      "author": "United States Air Force Band of Mid-America; composição de James Pierpont",
       "license": "domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg"
+      "url": "https://commons.wikimedia.org/wiki/File:Jingle_Bells_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3"
     }
   },
   {
